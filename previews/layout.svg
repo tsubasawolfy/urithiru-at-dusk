@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 710" width="1200" height="710" role="img" aria-labelledby="title desc">
+<title id="title">Urithiru model plan and south elevation</title>
+<desc id="desc">The tower has ten arcs with offset centres. Two wings reach tier eight beside the east window.</desc>
+<rect width="1200" height="710" fill="#101f2d"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#ecede9">
+<text x="42" y="46" font-size="17" fill="#f2bd75" text-anchor="start">URITHIRU    /    V14     •     MASSING STUDY</text>
+<text x="1159" y="46" font-size="15" fill="#afdbed" text-anchor="end">MODEL DIMENSIONS IN METRES</text>
+<line x1="42" y1="68" x2="1159" y2="68" stroke="#547184" stroke-dasharray="none" stroke-width="1.25"/>
+<text x="42" y="110" font-size="25" fill="#e7e6df" text-anchor="start">01    Plan</text>
+<text x="655" y="110" font-size="25" fill="#e7e6df" text-anchor="start">02    From the south</text>
+<text x="537" y="108" font-size="16" fill="#afdbed" text-anchor="end">N ↑      E →</text>
+<text x="1156" y="108" font-size="16" fill="#afdbed" text-anchor="end">WEST     →     EAST</text>
+<line x1="597" y1="94" x2="597" y2="625" stroke="#345263" stroke-dasharray="none" stroke-width="1.25"/>
+<path d="M409 148.50 A228.76 228.76 0 1 0 409 591.50 Z" stroke="#96bdd3" stroke-width="1.65" fill="#172e40"/>
+<path d="M409 178.87 A198.66 198.66 0 1 0 409 561.13 Z" stroke="#96bdd3" stroke-width="1.65" fill="#172e40"/>
+<path d="M409 233.78 A144.48 144.48 0 1 0 409 506.22 Z" stroke="#96bdd3" stroke-width="1.65" fill="#172e40"/>
+<path d="M409 261.39 A117.39 117.39 0 1 0 409 478.61 Z" stroke="#96bdd3" stroke-width="1.65" fill="#172e40"/>
+<path d="M409 279.50 A99.33 99.33 0 1 0 409 460.50 Z" stroke="#96bdd3" stroke-width="1.65" fill="#172e40"/>
+<path d="M409 295.78 A83.08 83.08 0 1 0 409 444.22 Z" stroke="#96bdd3" stroke-width="1.65" fill="#172e40"/>
+<path d="M409 308.14 A71.04 71.04 0 1 0 409 431.86 Z" stroke="#96bdd3" stroke-width="1.65" fill="#172e40"/>
+<path d="M409 320.77 A59.00 59.00 0 1 0 409 419.23 Z" stroke="#96bdd3" stroke-width="1.65" fill="#172e40"/>
+<path d="M409 331.35 A49.36 49.36 0 1 0 409 408.65 Z" stroke="#96bdd3" stroke-width="1.65" fill="#172e40"/>
+<path d="M409 348.77 A36.12 36.12 0 1 0 409 391.23 Z" stroke="#f2bd75" stroke-width="1.65" fill="#172e40"/>
+<path d="M409 317.62600000000003 H430.672 a15.652 15.652 0 0 1 0 31.304 H409 Z" stroke="#f2bd75" fill="#624d39" stroke-width="1.8"/>
+<path d="M409 391.07 H430.672 a15.652 15.652 0 0 1 0 31.304 H409 Z" stroke="#f2bd75" fill="#624d39" stroke-width="1.8"/>
+<line x1="71" y1="370" x2="478" y2="370" stroke="#7291a3" stroke-dasharray="5 5" stroke-width="1.25"/>
+<line x1="409" y1="134" x2="409" y2="600" stroke="#68bad7" stroke-dasharray="5 5" stroke-width="1.25"/>
+<line x1="412" y1="352" x2="412" y2="388" stroke="#68bad7" stroke-dasharray="none" stroke-width="1.25"/>
+<line x1="415" y1="352" x2="415" y2="388" stroke="#68bad7" stroke-dasharray="none" stroke-width="1.25"/>
+<circle cx="351.81" cy="370" r="3.6" fill="#f2bd75"/>
+<circle cx="379.7783061631769" cy="370" r="3.6" fill="#f2bd75"/>
+<line x1="356" y1="343" x2="175" y2="207" stroke="#f2bd75" stroke-dasharray="none" stroke-width="1.25"/>
+<text x="45" y="195" font-size="18" fill="#f2bd75" text-anchor="start">288° crown arc</text>
+<line x1="448" y1="334" x2="478" y2="299" stroke="#f2bd75" stroke-dasharray="none" stroke-width="1.25"/>
+<text x="460" y="285" font-size="17" fill="#f2bd75" text-anchor="start">Wings</text>
+<text x="420" y="152" font-size="16" fill="#68bad7" text-anchor="start">X = 0</text>
+<text x="42" y="360" font-size="17" fill="#afdbed" text-anchor="start">W</text>
+<line x1="45" y1="600" x2="105.19999999999999" y2="600" stroke="#afdbed" stroke-dasharray="none" stroke-width="1.25"/>
+<line x1="45" y1="595" x2="45" y2="605" stroke="#afdbed" stroke-dasharray="none" stroke-width="1.25"/>
+<line x1="105.19999999999999" y1="595" x2="105.19999999999999" y2="605" stroke="#afdbed" stroke-dasharray="none" stroke-width="1.25"/>
+<text x="45" y="626" font-size="15" fill="#afdbed" text-anchor="start">100 m</text>
+<rect x="723.75" y="562.7372" width="261.25" height="45.262800000000006" fill="#1c3649" stroke="#afdbed" stroke-width="1.55"/>
+<text x="710.75" y="590.7372" font-size="15" fill="#afdbed" text-anchor="end">01</text>
+<rect x="754.0" y="517.4744" width="231.00000000000003" height="45.262800000000006" fill="#1c3649" stroke="#afdbed" stroke-width="1.55"/>
+<text x="741.0" y="545.4744" font-size="15" fill="#afdbed" text-anchor="end">02</text>
+<rect x="809.0" y="472.2116" width="176.0" height="45.262800000000006" fill="#1c3649" stroke="#afdbed" stroke-width="1.55"/>
+<text x="796.0" y="500.2116" font-size="15" fill="#afdbed" text-anchor="end">03</text>
+<rect x="837.05" y="426.9488" width="147.95000000000002" height="45.262800000000006" fill="#1c3649" stroke="#afdbed" stroke-width="1.55"/>
+<text x="824.05" y="454.9488" font-size="15" fill="#afdbed" text-anchor="end">04</text>
+<rect x="856.85" y="381.686" width="128.15" height="45.262800000000006" fill="#1c3649" stroke="#afdbed" stroke-width="1.55"/>
+<text x="843.85" y="409.686" font-size="15" fill="#afdbed" text-anchor="end">05</text>
+<rect x="875.0" y="336.42319999999995" width="110.00000000000001" height="45.262800000000006" fill="#1c3649" stroke="#afdbed" stroke-width="1.55"/>
+<text x="862.0" y="364.42319999999995" font-size="15" fill="#afdbed" text-anchor="end">06</text>
+<rect x="888.2" y="291.1604" width="96.80000000000001" height="45.262800000000006" fill="#1c3649" stroke="#afdbed" stroke-width="1.55"/>
+<text x="875.2" y="319.1604" font-size="15" fill="#afdbed" text-anchor="end">07</text>
+<rect x="901.4" y="245.89759999999995" width="83.60000000000001" height="45.262800000000006" fill="#1c3649" stroke="#afdbed" stroke-width="1.55"/>
+<text x="888.4" y="273.89759999999995" font-size="15" fill="#afdbed" text-anchor="end">08</text>
+<rect x="911.85" y="200.63479999999993" width="73.15" height="45.262800000000006" fill="#1c3649" stroke="#afdbed" stroke-width="1.55"/>
+<text x="898.85" y="228.63479999999993" font-size="15" fill="#afdbed" text-anchor="end">09</text>
+<rect x="925.3024391856268" y="155.37199999999996" width="59.697560814373276" height="45.262800000000006" fill="#1c3649" stroke="#afdbed" stroke-width="1.55"/>
+<text x="912.3024391856268" y="183.37199999999996" font-size="15" fill="#afdbed" text-anchor="end">10</text>
+<rect x="985" y="245.89759999999995" width="34.1" height="362.10240000000005" fill="#624d39" stroke="#f2bd75" stroke-width="1.55"/>
+<line x1="651" y1="608" x2="1157" y2="608" stroke="#547184" stroke-dasharray="none" stroke-width="1.25"/>
+<line x1="985.0" y1="155.37199999999996" x2="1157" y2="155.37199999999996" stroke="#afdbed" stroke-dasharray="4 4" stroke-width="1.25"/>
+<text x="1157" y="147.37199999999996" font-size="17" fill="#afdbed" text-anchor="end">822.96 m</text>
+<line x1="1019.1" y1="245.89759999999995" x2="1157" y2="245.89759999999995" stroke="#f2bd75" stroke-dasharray="4 4" stroke-width="1.25"/>
+<text x="1157" y="237.89759999999995" font-size="17" fill="#f2bd75" text-anchor="end">658.37 m</text>
+<text x="1158" y="436" font-size="16" fill="#f2bd75" text-anchor="end">East wings</text>
+<line x1="1020" y1="447" x2="1157" y2="447" stroke="#f2bd75" stroke-dasharray="none" stroke-width="1.25"/>
+<text x="1158" y="627" font-size="15" fill="#afdbed" text-anchor="end">Z = 0</text>
+<line x1="42" y1="651" x2="1159" y2="651" stroke="#547184" stroke-dasharray="none" stroke-width="1.25"/>
+<text x="42" y="687" font-size="17" fill="#e7e6df" text-anchor="start">Ten tiers  /  18 floors per tier  /  4.572 m floor pitch</text>
+<text x="1158" y="687" font-size="16" fill="#afdbed" text-anchor="end">Interpretive geometry  ·  ridges and ornament omitted</text>
+</g></svg>
