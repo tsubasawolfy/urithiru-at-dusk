@@ -8,7 +8,9 @@ Why does Urithiru look almost round from above, yet so narrow when seen between 
 
 ## Explore the city
 
-Open **Releases** on this repository and choose either attachment. The **Source code** archives contain the documentation, small previews and scripts.
+[Explore the tower in 3D on Sketchfab](https://sketchfab.com/3d-models/urithiru-at-dusk-the-stormlight-archive-f0d0ed201bf84d68aabf66c43edf72c3). Start above the ten Oathgates, then turn the model around to see the blue window between the ridges. This lightweight version shows the exterior.
+
+[Download the full scene or the renders from the V14 release](https://github.com/tsubasawolfy/urithiru-at-dusk/releases/tag/v14.0). The **Source code** archives contain the documentation, small previews and scripts.
 
 | Download | Inside |
 | --- | --- |
