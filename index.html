@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Urithiru · Above the Clouds | A Stormlight Archive fan project</title>
+<meta name="description" content="Explore a fan reconstruction of Urithiru from The Stormlight Archive. Watch a 20-second flight, inspect ten annotated renders and compare two versions of the city.">
+<meta name="theme-color" content="#0b141a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Urithiru · Above the Clouds">
+<meta property="og:description" content="An unofficial Blender study of the tower city in Brandon Sanderson’s The Stormlight Archive.">
+<meta property="og:image" content="https://tsubasawolfy.github.io/urithiru-at-dusk/renders_v19/poster.jpg">
+<meta property="og:image:alt" content="Urithiru rising over the Oathgate plaza and a sea of clouds">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%230b141a'/%3E%3Cg fill='none' stroke='%23efca85' stroke-width='1.7'%3E%3Ccircle cx='24' cy='24' r='18'/%3E%3Cpath d='M24 2L34 39L7 18L41 18L14 39Z M24 46L34 9L7 30L41 30L14 9Z'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+
+:root{color-scheme:dark;--ink:#ebeff1;--muted:#a3b4bc;--paper:#0b141a;--bright:#ecce96;--brass:#cdb17c;--line:#2c3c44;--deep:#071015;--serif:Georgia,"Times New Roman",serif;--sans:"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{background:var(--paper);scroll-behavior:smooth;scroll-padding-top:32px}
+body{margin:0;color:var(--ink);font:16px/1.72 var(--sans);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid #efca85;outline-offset:4px}
+a,button,input{color:inherit;-webkit-tap-highlight-color:transparent}
+a{text-decoration:none}
+button{background:none;margin:0;padding:0;border:0;font:inherit;cursor:pointer}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+img{display:block;max-width:100%}
+i{font-style:normal}
+h1,h2,h3,p,figure{margin:0}
+::selection{background:#725c38;color:#fff8e9}
+.wrap{margin:auto;width:min(1632px,90%)}
+.eyebrow,.latin{font:500 11px/1.45 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+header{display:flex;align-items:center;justify-content:space-between;gap:25px;min-height:88px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:15px}
+.brand svg{width:40px;height:40px;stroke-width:1.15;color:var(--bright)}
+.brand span{font:normal 23px/1 var(--serif);letter-spacing:.22em;color:#efdeb8}
+.brand i{border-left:1px solid #53626b;padding-left:15px;font-size:11px;color:var(--muted);letter-spacing:.22em;font-variant-numeric:tabular-nums}
+header nav{display:flex;align-items:center;gap:36px}
+header nav a,.foot a{font-size:14px;color:#bfccd1;letter-spacing:.081em}
+header nav a:hover,.foot a:hover,.links a:hover,.forward:hover,.print:hover figcaption{color:var(--bright)}
+header nav .model{display:flex;align-items:center;gap:9px;color:var(--bright)}
+.model svg,.links svg,.forward svg,.full svg{width:17px;height:17px}
+#film{padding:44px 0 36px}
+.show{display:grid;grid-template-columns:minmax(0,1fr) clamp(279px,25.6%,406px);gap:clamp(30px,3.6vw,72px);align-items:start}
+.player{background:var(--deep);position:relative;isolation:isolate}
+video{display:block;width:100%;aspect-ratio:16/9;background:#04080a;object-fit:contain}
+button[hidden],div[hidden],section[hidden],[hidden]{display:none!important}
+#start{position:absolute;inset:0;color:white;display:grid;place-items:end start;padding:0 0 3.3% 3.8%;background:linear-gradient(0deg,#0710154a,transparent 33%)}
+#start span{display:grid;place-items:center;width:84px;height:84px;border:1px solid #f7e1b8b0;border-radius:50%;background:#081a25ac;box-shadow:0 0 0 5px #0b151c3d;transition:background .22s,transform .22s;backdrop-filter:blur(3px)}
+#start:hover span{transform:scale(1.057);background:#102532f5}
+#start svg{width:32px;height:32px;fill:#f9e3ba;stroke:transparent;transform:translateX(2px)}
+#start:focus-visible{outline-offset:0}
+.credits{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 0}
+.credits .sound{display:flex;align-items:center;gap:9px;font-size:14px;color:#b5c5cb}
+.sound svg{width:18px;height:18px;color:var(--brass)}
+.sound em{font:italic 15px var(--serif);color:#99a9b2}
+.links{display:flex;align-items:center;flex-wrap:wrap;gap:19px}
+.links a,.forward,.full{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--brass)}
+.platehead h1,.heading h2{font-family:var(--serif);font-weight:400;line-height:1.36;letter-spacing:.128em}
+.platehead h1{font-size:clamp(40px,3.76vw,67px);color:#fff4dd;margin:11px 0 12px}
+.platehead>p{color:#b4c4ca;font-size:15px;line-height:1.86;max-width:28em;text-wrap:pretty}
+.sequence{margin-top:25px}
+.sequence .micro{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;letter-spacing:.12em;padding-bottom:10px}
+.micro time{font-size:12px;letter-spacing:.08em}
+.chapter{border-top:1px solid var(--line);display:grid;width:100%;grid-template-columns:clamp(61px,6.1vw,95px) 1fr auto;gap:16px;align-items:center;text-align:left;padding:11px 0;position:relative;color:#e0e4e5}
+.chapter:last-child{border-bottom:1px solid var(--line)}
+.chapter time,.serial,.time{font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:.082em;color:#9cafba}
+.chapter img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;opacity:.75}
+.chapter:hover img,.chapter[aria-current=true] img{opacity:1}
+.chapter b{font-size:15px;font-weight:400;letter-spacing:.055em}
+.chapter:hover b,.chapter[aria-current=true] b,.chapter[aria-current=true] time{color:var(--bright)}
+.chapter[aria-current=true]::before{content:"";position:absolute;left:-10px;top:22%;bottom:22%;width:2px;background:var(--bright)}
+.divider{display:flex;align-items:center;gap:22px;color:#92764f}
+.divider:before,.divider:after{content:"";height:1px;flex:1;background:var(--line)}
+.divider svg{height:34px;width:34px;stroke-width:1.1}
+.heading{display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:39px 0 24px}
+.heading h2{font-size:clamp(29px,2.35vw,48px);margin-top:7px}
+.heading p{color:var(--muted);font-size:14px}
+.tabs{display:flex;gap:25px;align-items:center;flex-wrap:wrap}
+.tabs button{font-size:14px;letter-spacing:.06em;color:var(--muted);border-bottom:1px solid transparent;line-height:2.5}
+.tabs button.on,.tabs button:hover{color:var(--bright);border-color:var(--brass)}
+.shots{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2.1vw,38px);row-gap:34px;grid-auto-flow:row;align-items:start}
+.print{display:block;text-align:left;grid-column:span 4;align-self:start;min-width:0}
+.print:first-child{grid-column:span 8}
+.print:nth-child(2){grid-column:span 4}
+.print:nth-child(6){grid-column:span 4}
+.print:nth-child(7){grid-column:span 8}
+.print .photo{display:block;overflow:hidden;background:var(--deep);aspect-ratio:1.59;position:relative}
+.print img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .48s}
+.print:hover img{transform:scale(1.032)}
+.print:first-child .photo,.print:nth-child(7) .photo{aspect-ratio:1.704}
+.print.portrait .photo{aspect-ratio:.829}
+.print.portrait img{object-position:50% 39%}
+.print.portrait:nth-child(6) img{object-position:50% 50%}
+.shots.filtered .print{grid-column:span 4}
+.shots.filtered .print .photo{aspect-ratio:1.55}
+@media(min-width:621px){
+.shots.filtered:has(.print.portrait:not([hidden])){grid-template-columns:repeat(10,minmax(0,1fr));grid-auto-flow:row;row-gap:clamp(15px,1.35vw,27px)}
+.shots.filtered .print.portrait{grid-column:span 3}
+.shots.filtered .print.portrait .photo{aspect-ratio:2/3}
+.shots.filtered .print:not(.portrait){align-self:start}
+.shots.filtered:has(.print.portrait:not([hidden])) .print:nth-child(2){grid-column:1/span 3;grid-row:1/span 2}
+.shots.filtered:has(.print.portrait:not([hidden])) .print:nth-child(6){grid-column:8/span 3;grid-row:1/span 2}
+.shots.filtered:has(.print.portrait:not([hidden])) .print:nth-child(4){grid-column:4/span 4;grid-row:1;align-self:start}
+.shots.filtered:has(.print.portrait:not([hidden])) .print:nth-child(5){grid-column:4/span 4;grid-row:2;align-self:end}
+.shots.filtered:has(.print.portrait:not([hidden])) .print:not(.portrait) .photo{aspect-ratio:2.05}
+}
+.print figcaption{display:flex;align-items:center;gap:13px;margin-top:12px;transition:color .17s}
+.serial{font-size:12px;color:var(--brass);border-right:1px solid #596066;padding-right:13px;line-height:1.1}
+.print figcaption b{font-weight:400;letter-spacing:.079em}
+.print figcaption small{font-size:12px;color:#9dafb8;font-variant-numeric:tabular-nums;margin-left:auto}
+.print .expand{position:absolute;bottom:13px;right:13px;color:white;background:#0d1925a1;display:grid;place-items:center;opacity:0;width:34px;height:34px;transition:opacity .24s}
+.print:hover .expand,.print:focus-visible .expand{opacity:1}
+.expand svg{width:20px;height:20px}
+#plates{padding-bottom:66px}
+#compare{padding-bottom:66px}
+.splits{display:grid;grid-template-columns:1fr minmax(220px,22%);gap:clamp(22px,3vw,54px)}
+.comparison{position:relative;background:var(--deep);aspect-ratio:16/9;overflow:hidden;cursor:ew-resize;user-select:none;--mark:50%;touch-action:pan-y;isolation:isolate}
+.comparison img,.comparison canvas{height:100%;width:100%;position:absolute;inset:0;pointer-events:none}
+#after{clip-path:inset(0 0 0 var(--mark))}
+.comparison:not(.moving) canvas,.comparison.moving img{visibility:hidden}
+.comparison .flag{position:absolute;top:20px;z-index:2;background:#08131ddd;color:#f6f8f8;border:1px solid #cee3ef45;padding:5px 13px;font-size:11px;letter-spacing:.14em;pointer-events:none}
+.old{left:19px}.new{right:19px}
+.line{position:absolute;top:0;bottom:0;left:var(--mark);background:#f9ebd7;width:1.5px;pointer-events:none}
+.line span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;border:1px solid #f9ebd7;width:48px;height:48px;color:white;display:grid;place-items:center;background:#0b1924dc}
+.line svg{width:28px;height:28px}
+#slider{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;appearance:none}
+#slider::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+.comparison:focus-within .line span{box-shadow:0 0 0 4px #c5e0fc57}
+.stage{width:100%;min-width:0}
+.stage:fullscreen{height:100%;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#061017}
+.stage:fullscreen .comparison{width:min(100vw,calc((100dvh - 109px) * 16 / 9));flex:none}
+.stage:fullscreen .transport,.stage:fullscreen .notation{width:min(96vw,max(285px,calc((100dvh - 109px) * 16 / 9)))}
+.stage:fullscreen #screenText{display:none}
+.stage:fullscreen #enlarge:after{content:'Exit fullscreen'}
+.transport{display:flex;gap:17px;align-items:center;margin-top:14px}
+#run{display:inline-flex;gap:9px;align-items:center;white-space:nowrap;font-size:14px;letter-spacing:.03em;color:var(--bright);min-width:85px}
+#run svg{width:16px;height:16px;stroke:none;fill:currentColor}
+#run span{line-height:25px}
+#run[aria-pressed=true] .triangle,#run[aria-pressed=false] .pauseSymbol{display:none}
+#seek{appearance:none;background:transparent;cursor:pointer;display:block;height:22px;flex:1;margin:0;color:var(--bright);min-width:20px;--at:0%}
+#seek::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,#d8bb8a var(--at),#344450 var(--at))}
+#seek::-webkit-slider-thumb{appearance:none;height:13px;width:13px;border-radius:50%;background:#fae4bf;margin-top:-5px}
+#seek::-moz-range-track{height:3px;background:linear-gradient(90deg,#d8bb8a var(--at),#344450 var(--at))}
+#seek::-moz-range-thumb{height:13px;width:13px;border-radius:50%;border:none;background:#fae4bf}
+#duration{font:12px/1.5 Consolas,monospace;color:#b6c5cd}
+#cut{font-variant-numeric:tabular-nums}
+#samples .motion{color:var(--bright)}
+.notation{display:flex;align-items:center;justify-content:space-between;margin-top:13px;gap:13px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+#cut{font-variant-numeric:tabular-nums}
+#samples{display:flex;flex-direction:column}
+#samples button{display:flex;align-items:center;gap:16px;border-top:1px solid var(--line);font-size:15px;letter-spacing:.052em;line-height:1.6;text-align:left;padding:17px 0;transition:color .18s}
+#samples button:last-child{border-bottom:1px solid var(--line)}
+#samples .on,#samples button:hover,#samples .on i{color:var(--bright)}
+#samples i{font:12px/1.2 Consolas,monospace;color:#829ca9}
+#samples button:after{content:'◇';font-size:16px;margin-left:auto;opacity:0}
+#samples button.on:after{opacity:1}
+.compare-info{font-size:14px;line-height:1.9;margin-top:22px;color:var(--muted);letter-spacing:.035em}
+#notes .fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4.6vw;padding:4px 0 46px}
+.fields article{border-top:1px solid var(--line);padding-top:17px}
+.fields h3{font-weight:400;color:#f5debb;font-size:18px;letter-spacing:.06em;margin-bottom:10px}
+.fields p{font-size:14px;line-height:1.99;letter-spacing:.02em;color:#adbdc4}
+.fields a{border-bottom:1px solid #78909a;color:#d8e4e8}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:29px 0 41px;border-top:1px solid var(--line);flex-wrap:wrap}
+.foot b{font:normal 15px var(--serif);letter-spacing:.17em;color:#cdb688}
+.foot small{font-size:12px;color:#9cb1ba}
+.foot nav{display:flex;gap:20px;align-items:center}
+.foot a{font-size:13px}
+dialog{color:var(--ink);background:#060c10;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:0;border:none}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+dialog::backdrop{background:#060b0f}
+body:has(dialog[open]){overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:12px max(18px,2vw);gap:16px}
+.bar .id{color:var(--brass);letter-spacing:.08em;font-size:14px;display:flex;align-items:center;gap:14px}
+#caption{font-size:18px;color:#f5e9cf;font-weight:400}
+.bar .tools{display:flex;align-items:center;gap:6px}
+.bar button,.bar a,.step{min-width:40px;min-height:40px;display:grid;place-items:center;color:#d7dee1}
+.bar button:hover,.bar a:hover,.step:hover{color:var(--bright);background:#21303a}
+.bar svg,.step svg{width:22px;height:22px}
+#zoom{min-width:61px;font-size:14px;font-variant-numeric:tabular-nums}
+#viewer{overflow:hidden;display:grid;place-items:center;position:relative;background:#03080c;touch-action:none}
+#large{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:center;user-select:none;pointer-events:none}
+#viewer.zoom{cursor:grab}
+#viewer.panning{cursor:grabbing}
+.step{width:44px;height:60px;position:absolute;top:50%;margin-top:-30px;background:#071018bc;border:1px solid #97afbd46}
+#prev{left:1.5vw}#next{right:1.5vw}
+#dims{display:block;min-width:max-content;color:#9eafb9;font-size:13px;letter-spacing:.07em}
+#story{font-size:15px;color:#c1cdd2}
+#locator{display:flex;align-items:center;gap:7px;color:#e2c897;font-size:14px;white-space:nowrap;padding:0 10px;margin-right:6px;border-right:1px solid #49515a}
+#locator[aria-pressed=true]{background:#2b302f;color:#ffdfa4}
+#locator svg{width:20px;height:20px}
+#clickmap{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#clickmap .pin{position:absolute;left:0;top:0;transform:translate(-50%,-50%);color:#fceacc;font:13px/1.35 var(--sans);width:40px;height:40px;display:grid;place-items:center;pointer-events:auto;touch-action:manipulation}
+.pin b,.pin i{box-shadow:0 2px 9px #02070a45;text-shadow:0 1px 4px #02070a;background:#081726eb;white-space:nowrap;pointer-events:none}
+.pin b{display:grid;place-items:center;border:1.5px solid #f5d99f;border-radius:100%;height:25px;width:25px;font-size:12px;font-weight:500}
+.pin i{position:absolute;left:38px;padding:4px 9px;border:1px solid #edcc8a77;border-radius:2px;letter-spacing:.055em}
+.pin.west i{left:auto;right:38px}
+.pin:hover b,.pin[aria-pressed=true] b,.pin:focus-visible b{background:#ffda9e;color:#071522;text-shadow:none;box-shadow:0 0 0 4px #02070a88}
+.pin[aria-pressed=true] i{color:#ffe2a8;border-color:#f8d496}
+#reading{font-variant-numeric:tabular-nums;display:flex;align-items:center;flex-wrap:wrap;gap:5px 18px;color:#b4c6cf;font-size:14px}
+#reading b{color:#f4d59d;font-weight:500;letter-spacing:.06em}
+#clickmap.compact i{display:none}
+.elevation{color:var(--ink)}
+@media(max-width:960px){
+#locator{gap:5px;font-size:13px;padding:0 8px}
+}
+@media(max-width:620px){
+#locator{padding:0 6px;margin-right:2px;gap:4px}#locator svg{width:16px;height:16px}
+#reading{gap:3px 13px;font-size:12px}#reading b{font-size:13px}
+.bar:has(#reading:not([hidden])) #dims{display:none}
+#clickmap .pin{width:31px;height:31px}
+.pin b{width:22px;height:22px;font-size:11px}
+#viewer:has(#clickmap:not([hidden])) .step{top:auto;bottom:10px;margin-top:0}
+}
+@media(max-width:460px){
+dialog .bar:first-of-type{display:grid;grid-template-columns:1fr;justify-items:stretch;padding:7px 12px 5px;gap:0}
+dialog .bar .tools{justify-content:space-between}
+dialog .bar:first-of-type .id{justify-content:space-between;padding-bottom:4px}
+}
+@media(max-height:520px) and (orientation:landscape){
+dialog .bar{padding:4px 12px}dialog #story{font-size:12px;max-width:80%}
+dialog #dims{font-size:11px}#reading{font-size:12px;gap:4px 12px}#caption{font-size:15px}
+dialog .bar button,dialog .bar a{min-width:30px;min-height:30px}
+}
+@media(max-width:1180px){
+.wrap{width:92%}.show{grid-template-columns:minmax(0,1fr) 263px;gap:28px}
+.platehead h1{font-size:36px;margin:7px 0 8px}.platehead>p{font-size:14px;line-height:1.7}
+.sequence{margin-top:16px}.chapter{padding:9px 0;gap:13px;grid-template-columns:62px 1fr auto}.chapter b{font-size:14px}
+#film{padding-top:32px}header{min-height:77px}
+.credits .sound{font-size:13px}.sound em{font-size:14px}.links a{font-size:13px}
+#samples button{padding:12px 0}.print figcaption{gap:8px;font-size:15px}.print figcaption small{font-size:11px}
+}
+@media(max-width:960px){
+header nav{gap:18px}.brand{gap:10px}.brand span{font-size:20px}.brand i{display:none}
+.show{display:flex;flex-direction:column;gap:0}.platehead{display:contents}.platehead>div:not(.sequence){order:-2}
+.platehead>p{order:-1;max-width:none;margin:0 0 20px}
+.platehead h1{font-size:40px}.sequence,.screen{width:100%}.sequence{margin:10px 0 0}.chapter{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:10px 0;border-bottom:0!important}.chapter img{display:none}.chapter[aria-current=true]::before{top:-1px;bottom:auto;height:2px;left:0;right:0;width:auto}
+#chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sequence .micro{display:none}.heading{padding:27px 0 20px}.heading h2{margin-top:6px}
+#film{padding:24px 0 21px}.shots{row-gap:23px}.serial{font-size:11px;padding-right:8px}.print figcaption small{display:none}
+.splits{display:flex;flex-direction:column;gap:15px}.splits>div{width:100%}#samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}#samples button{gap:10px;font-size:14px}#samples button:after{display:none}#samples button:last-child{border-bottom:none}.compare-info{margin-top:8px}
+#notes .fields{grid-template-columns:1fr;gap:17px}.fields h3{margin-bottom:4px}.foot{gap:15px}
+}
+@media(max-width:620px){
+.wrap{width:91%}header{gap:10px;min-height:62px}.brand svg{width:29px;height:29px}.brand span{font-size:15px;letter-spacing:.145em}.brand{gap:8px}
+header nav{gap:15px}header nav a{font-size:13px;letter-spacing:0}header nav .model{display:none}
+.platehead h1{font-size:35px;margin:4px 0 6px}.platehead>p{margin-bottom:15px;text-wrap:pretty}
+.eyebrow{font-size:10px;letter-spacing:.158em}
+#start span{width:58px;height:58px}#start svg{width:26px;height:26px}.sound em{display:none}
+.credits{padding:12px 0 11px;gap:10px}.links a,.credits .sound{font-size:12px}.links{gap:10px}.links svg{width:13px;height:13px}
+.chapter{gap:3px;padding:9px 0 0}.chapter b{font-size:13px;letter-spacing:.015em}.chapter time{font-size:11px}.chapter .en{display:none}.heading{gap:12px}
+#chapters{gap:7px}.tabs{gap:21px}.tabs button{font-size:14px;line-height:2.1}.heading h2{font-size:28px}
+.shots{grid-template-columns:1fr 1fr;gap:24px 13px;grid-auto-flow:dense}
+.print,.shots.filtered .print{grid-column:span 2!important}
+.shots:not(.filtered) .print.portrait{grid-column:span 1!important}
+.shots:not(.filtered) .print:nth-child(2){grid-row:2;grid-column:1!important}
+.shots:not(.filtered) .print:nth-child(6){grid-row:2;grid-column:2!important}
+.print .photo,.shots.filtered .print .photo{aspect-ratio:1.61}
+.shots .print.portrait .photo{aspect-ratio:2/3}
+.shots.filtered .print.portrait .photo{aspect-ratio:2/3}
+.print figcaption{margin-top:8px;gap:8px;font-size:14px}.print figcaption b{letter-spacing:.037em}
+#plates,#compare{padding-bottom:36px}.heading p{font-size:13px}.comparison .flag{font-size:10px;top:9px;padding:3px 8px}.old{left:9px}.new{right:9px}.line span{width:37px;height:37px}.line svg{width:22px;height:22px}
+#samples{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}#samples button{line-height:1.43;padding:12px 0}.compare-info{font-size:13px}
+.notation{font-size:12px}.notation button{font-size:12px}
+.transport{gap:12px}#run{font-size:13px;min-width:77px;gap:7px}#duration{font-size:11px}
+#notes .fields{padding-bottom:28px}.foot{padding:22px 0 31px}.foot b{font-size:14px}.foot small{font-size:11px}
+.bar{padding:10px 11px;flex-wrap:wrap;gap:5px}.bar .id{font-size:12px;gap:9px}#caption{font-size:15px}.bar .tools{gap:0}.bar button,.bar a{min-width:33px;min-height:33px}.bar svg{width:19px;height:19px}#zoom{min-width:47px;font-size:12px}#story{font-size:13px}#dims{font-size:11px}.step{width:35px;min-width:35px;height:46px}#prev{left:0}#next{right:0}
+}
+@media(max-width:375px){header nav{gap:10px}.brand span{font-size:14px}.brand svg{width:26px}.credits .sound svg{display:none}.chapter b{font-size:12px}.print figcaption{font-size:13px}.serial{padding-right:6px}.bar .id{width:100%}.platehead h1{font-size:31px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* English edition */
+:root{--sans:"Segoe UI",system-ui,Arial,sans-serif}
+body{overflow-wrap:break-word}
+a:focus-visible,button:focus-visible{outline-offset:2px}
+header nav a,.foot a{letter-spacing:.025em}
+.skip,.visually-hidden{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.skip:focus{position:fixed;inset:10px auto auto 12px;width:auto;height:auto;padding:.65rem 1rem;background:var(--deep);color:var(--bright);z-index:20}
+.platehead h1,.heading h2{letter-spacing:-.018em;text-wrap:balance}
+.platehead h1{font-size:clamp(38px,3.76vw,66px);line-height:1.06;margin:12px 0 18px}
+.platehead h1 span{display:block}
+.platehead>p{font-size:16px;line-height:1.6;max-width:34em}
+.platehead>p em{font-family:var(--serif);font-size:1.06em;color:#d2dce1}
+.sequence{margin-top:23px}
+.micro span{letter-spacing:.11em;text-transform:uppercase;font-size:11px}
+.chapter{grid-template-columns:clamp(58px,5.6vw,92px) 1fr auto;gap:12px;line-height:1.38}
+.chapter b{letter-spacing:.007em;font-size:15px;font-weight:450}
+.chapter time{letter-spacing:.04em}
+.sound em{display:inline;color:#d8dfe0;font-size:16px}
+#start{width:100%;height:100%}
+.heading{padding-bottom:20px}
+.heading h2{line-height:1.18}
+.heading p,.compare-info,.tabs button,#samples button,.print figcaption b,.fields h3,.fields p,.pin i,#reading b,.bar .id{letter-spacing:.01em}
+.heading p,.compare-info,.fields p{line-height:1.62;font-size:15px}
+.tabs{gap:clamp(14px,2.2vw,32px)}
+.tabs button{font-size:15px}
+.shots{margin-top:4px}
+.print figcaption{gap:10px;line-height:1.45}
+.print figcaption small{white-space:nowrap}
+.print figcaption b{font-size:16px}
+.print .photo{background:#101f29}
+.galleryActions{margin-top:26px;display:flex;justify-content:space-between;gap:10px 24px;align-items:baseline;flex-wrap:wrap}
+.galleryActions p,.galleryActions a{font-size:14px;line-height:1.6}
+.galleryActions p{color:var(--muted)}
+.galleryActions strong{font-weight:500;color:#e4eaec}
+#run{min-width:141px;font-size:14px;letter-spacing:.005em;min-height:30px}
+#samples button{padding:15px 0}
+#samples .on,#samples button.on i{color:var(--bright)}
+#movie:focus-visible{outline-offset:1px}
+#cinemaError,#compareError,#photoError{background:var(--deep);color:var(--ink);padding:14px;font-size:14px}
+#photoError{position:absolute;inset:auto;max-width:65%;text-align:center}
+#viewer[aria-busy=true] #large,#viewer[aria-busy=true] #clickmap,#viewer:has(#photoError:not([hidden])) #clickmap{visibility:hidden}
+#viewer[aria-busy=true]::before{content:'Loading image…';position:absolute;inset:auto;color:var(--muted);font-size:14px}
+#notes .fields{gap:3.5vw;padding-bottom:36px}
+.fields h3{font:400 clamp(22px,1.6vw,28px)/1.3 var(--serif);margin-bottom:12px}
+.fields a:hover,.colophon a:hover,.foot a:hover{color:var(--bright);border-color:currentColor}
+.colophon{padding:23px 0 28px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr minmax(260px,25%);gap:2.2rem;color:var(--muted);font-size:14px;line-height:1.7;align-items:start}
+.colophon p{max-width:94ch}
+.colophon nav{display:flex;gap:8px 18px;flex-wrap:wrap;justify-content:flex-end}
+.colophon a{color:var(--brass);border-bottom:1px solid #776749}
+.colophon p+p{margin-top:.55rem}
+.foot{gap:14px;padding:24px 0 32px}
+.foot nav{gap:10px 20px;flex-wrap:wrap}
+.foot small{margin-left:14px;font-size:13px}
+.foot a{font-size:14px}
+#story{line-height:1.47;text-wrap:pretty}
+#reading{line-height:1.5;gap:4px 17px}
+#locator{min-height:40px}
+#dims{white-space:nowrap;letter-spacing:.025em}
+#caption{line-height:1.35}
+#clickmap .pin{font-size:13px}
+#viewer:has(#clickmap:not([hidden])) .step{top:auto;bottom:12px;margin-top:0}
+#clickmap .pin:focus-visible{outline-offset:-2px}
+#clickmap .pin i{padding:5px 8px;line-height:1.25}
+#start span{pointer-events:none}
+#controlsHelp{color:var(--muted);font-size:14px}
+.transport,.notation{gap:13px}
+#duration{white-space:nowrap}
+#slider{touch-action:pan-y}
+@media(max-width:1180px){
+ .show{grid-template-columns:minmax(0,1fr) clamp(255px,27%,320px);gap:25px}
+ .platehead>p{font-size:15px;line-height:1.53}
+ .platehead h1{font-size:40px;margin:7px 0 13px}
+ .sequence{margin-top:17px}
+ .chapter{grid-template-columns:56px 1fr auto;gap:10px}
+ .chapter b{font-size:14px}.chapter time{font-size:11px}
+ .print figcaption b{font-size:15px}.print figcaption{gap:8px}
+ .compare-info{font-size:14px;margin-top:16px}
+ #samples button{padding:12px 0}
+}
+@media(max-width:960px){
+ header nav{gap:16px}
+ .platehead h1 span{display:inline}
+ .platehead h1{font-size:clamp(38px,6vw,51px);margin:7px 0 12px}
+ .platehead>p{max-width:60ch;line-height:1.55;font-size:16px}
+ .sequence{margin-top:5px}
+ .chapter{gap:5px}
+ .sound em{font-size:15px}
+ .colophon{grid-template-columns:1fr;gap:20px;padding-bottom:23px}
+ .colophon nav{justify-content:flex-start}
+ #notes .fields{gap:23px}
+ .heading h2{font-size:30px}
+ #notes .fields h3{margin-bottom:7px}
+ .heading{padding-bottom:16px}
+ #film{padding-bottom:32px}
+ .print figcaption b{font-size:14px}
+ .bar:has(#reading:not([hidden])) #dims{display:none}
+ .bar .id{gap:10px}
+ .bar button,.bar a{min-width:34px;min-height:36px}
+ .bar .tools{gap:3px}
+ #zoom{min-width:45px;font-size:13px}
+ #reading{font-size:13px}
+ .step{height:54px;width:37px;min-width:37px}
+ .bar{padding:10px 14px;gap:12px}
+ #caption{font-size:16px}
+ #story{font-size:14px}
+}
+@media(max-width:760px){
+ header nav .model{display:none}
+ #caption{font-size:15px}
+ .bar .id{font-size:12px}
+ .foot small{margin-left:9px}
+ .bar:last-child #dims{display:none}
+ .heading{gap:10px}
+ #locator{font-size:13px}
+}
+@media(max-width:670px){
+ .bar:first-of-type{display:grid;grid-template-columns:1fr;justify-items:stretch;padding:7px 12px 5px;gap:0}
+ .bar:first-of-type .id{justify-content:space-between;padding-bottom:4px}
+ .bar .tools{justify-content:space-between}
+ .bar:last-child{padding:11px 13px}
+ .brand{gap:8px}
+ header nav{gap:13px}
+ #reading{display:grid;gap:2px 15px;grid-template-columns:1fr 1fr;width:100%;font-size:13px}
+ #reading b{grid-column:1/-1}
+}
+@media(max-width:620px){
+ .wrap{width:91%}
+ header nav a{font-size:13px}
+ .brand span{letter-spacing:.12em}
+ .platehead h1{font-size:clamp(32px,8vw,40px)}
+ .platehead>p{font-size:15px}
+ .sound em{font-size:14px}.sound span{display:none}
+ .credits .sound{gap:6px}
+ .credits{gap:8px;padding:10px 0}
+ .links{gap:14px}
+ .chapter b{font-size:13px}
+ .chapter{justify-content:space-between;min-height:59px}
+ .chapter time{font-size:11px}
+ .tabs{gap:16px}.tabs button{font-size:14px}
+ #film{padding-bottom:24px}
+ .heading h2{font-size:29px}
+ .heading p,.galleryActions p,.galleryActions a,.fields p,.compare-info,.colophon,.foot a{font-size:14px}
+ .heading p{max-width:39ch}
+ .galleryActions{margin-top:20px}
+ .print figcaption{gap:8px}.print figcaption b{font-size:14px}
+ .print.portrait figcaption{align-items:baseline}
+ .print.portrait figcaption b{font-size:13px}
+ #samples button{gap:9px;font-size:14px}
+ #samples .on{font-weight:500}
+ #run{font-size:13px;min-width:126px}
+ .transport{gap:10px;margin-top:9px}
+ .notation{margin-top:6px;gap:8px}
+ #enlarge{min-height:32px}
+ #notes .fields{gap:20px;padding-bottom:22px}
+ .foot{padding-top:20px}.foot small{display:block;margin-left:0;font-size:12px}
+ .foot nav{gap:9px 16px}
+ #story{font-size:13px}
+ .bar .tools{gap:0}
+ .bar button,.bar a{min-height:35px;min-width:34px}
+ #reading{display:flex;flex-wrap:wrap;gap:3px 14px;font-size:12px}
+ #reading b{width:100%}
+ #locator{min-height:35px}
+}
+@media(max-width:425px){
+ header nav a[href="#notes"]{display:none}
+ .brand span{letter-spacing:.105em;font-size:15px}
+ .chapter b{font-size:12px}
+ .platehead h1{margin-top:5px}
+ #chapters{column-gap:9px}
+ #samples button{font-size:13px}
+ .sound svg{display:none}
+ .links{gap:12px}
+ .links a{gap:4px}
+ #locator{padding:0 4px;gap:5px}
+ #locator svg{width:16px;height:16px}
+ .serial{padding-right:7px}
+}
+@media(max-width:365px){
+ .brand svg{width:23px;height:23px}
+ header nav{gap:10px}
+ header nav a{font-size:12px}
+ #filters{gap:13px}
+ #filters button{font-size:13px}
+ .platehead h1{font-size:31px}
+ .links a svg{display:none}
+ .links a::before{content:'↓';color:var(--bright)}
+ .bar:first-of-type{padding:6px 8px}
+ #locator{margin-right:1px}
+ .bar button,.bar a{min-width:31px}
+ #reading{gap:2px 12px}
+ #reading .distance,#reading .elevation{font-size:11px}
+ .print.portrait figcaption{gap:6px}
+ .print.portrait figcaption b{font-size:12px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ dialog .bar{padding:5px 10px}dialog #story{font-size:12px;max-width:none}
+ dialog #dims{display:none}
+ dialog #reading{display:flex;flex-wrap:wrap;font-size:12px}
+ #reading b{width:auto}
+ .step{height:38px}
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#plates">Skip to gallery</a>
+<svg width="0" height="0" style="display:block;position:absolute" aria-hidden="true"><defs>
+<symbol id="rose" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19.5"/><circle cx="24" cy="24" r="16.6"/><path d="M24 1 26.7 16 37 6 30.8 19.2 45.7 17 32.7 24 45.7 31 30.8 28.8 37 42 26.7 32 24 47 21.3 32 11 42 17.2 28.8 2.3 31 15.3 24 2.3 17 17.2 19.2 11 6 21.3 16Z"/><path d="M24 14 29 24 24 34 19 24Z"/><circle cx="24" cy="24" r="1.5"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="scale" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6M4 14v6h6"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+<symbol id="divide" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></symbol>
+<symbol id="soundicon" viewBox="0 0 24 24"><path d="M3 11v2m4-5v8m5-13v18m5-14v10m4-7v4"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="forward" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+</defs></svg>
+
+<header class="wrap" id="top">
+<a class="brand" href="#top"><svg aria-hidden="true"><use href="#rose"/></svg><span>URITHIRU</span><i>V19</i></a>
+<nav aria-label="Main">
+<a href="#film">Film</a><a href="#plates">Gallery</a><a href="#compare">Compare</a><a href="#notes">Notes</a>
+<a class="model" href="https://github.com/tsubasawolfy/urithiru-at-dusk/releases/download/v19.0/Urithiru_V19.blend" download><svg aria-hidden="true"><use href="#save"/></svg>Blender model</a>
+</nav></header>
+<main class="wrap">
+<noscript><p>Enable JavaScript to inspect the markers, compare frames and zoom in. You can also <a href="https://github.com/tsubasawolfy/urithiru-at-dusk/releases/tag/v19.0">download the full collection on GitHub</a>.</p></noscript>
+<section id="film" aria-labelledby="title">
+<div class="show"><div class="screen">
+<div class="player">
+<video id="movie" controls playsinline preload="metadata" aria-label="Above the Clouds, a 20-second film with an instrumental score" aria-describedby="flightDescription" poster="renders_v19/poster.jpg" src="renders_v19/Urithiru_V19_Scored.mp4"><a href="https://github.com/tsubasawolfy/urithiru-at-dusk/releases/download/v19.0/Urithiru_V19_Scored.mp4">Download the scored film</a></video>
+<button id="start" hidden aria-label="Play Above the Clouds"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2 21 12 5 22Z"/></svg></span></button></div>
+<p id="cinemaError" role="status" hidden>The film could not load here. The MP4 downloads are available below.</p>
+<div class="credits"><div class="sound"><svg aria-hidden="true"><use href="#soundicon"/></svg><span>Original score</span><em>Light in the Pass</em></div>
+<div class="links"><a href="https://github.com/tsubasawolfy/urithiru-at-dusk/releases/download/v19.0/Urithiru_V19_Scored.mp4" download aria-label="Download the scored film in 1080p"><svg aria-hidden="true"><use href="#save"/></svg>Scored</a><a href="https://github.com/tsubasawolfy/urithiru-at-dusk/releases/download/v19.0/Urithiru_V19.mp4" download aria-label="Download the silent film in 1080p"><svg aria-hidden="true"><use href="#save"/></svg>Silent</a></div></div>
+</div>
+<div class="platehead">
+<div><div class="eyebrow">Urithiru at Dusk &nbsp; / &nbsp; V19</div><h1 id="title">Above the <span>Clouds</span></h1></div>
+<p id="flightDescription">Fly over ten Oathgates, follow the curve of the terraced fields, and enter the Grand Avenue. A blue window fills the gap between the eastern ridges.</p>
+<div class="sequence"><div class="micro"><span>Flight path</span><time datetime="PT20S">20 s · 24 fps</time></div>
+<div id="chapters" role="group" aria-label="Choose a shot">
+<button class="chapter" data-start="0" aria-current="true"><img src="renders_v19/thumbs/shot_1.jpg" alt=""><b>Oathgates</b><time datetime="PT0S">00.00</time></button>
+<button class="chapter" data-start="4.5"><img src="renders_v19/thumbs/shot_144.jpg" alt=""><b>Terraces</b><time datetime="PT4.5S">04.50</time></button>
+<button class="chapter" data-start="8.25"><img src="renders_v19/thumbs/shot_310.jpg" alt=""><b>West gate</b><time datetime="PT8.25S">08.25</time></button>
+<button class="chapter" data-start="15.75"><img src="renders_v19/thumbs/shot_464.jpg" alt=""><b>East window</b><time datetime="PT15.75S">15.75</time></button>
+</div></div>
+</div></div>
+</section>
+<div class="divider" aria-hidden="true"><svg aria-hidden="true"><use href="#rose"/></svg></div>
+<section id="plates" aria-labelledby="platesTitle">
+<div class="heading"><div><div class="eyebrow">The Ur Mountains &nbsp; / &nbsp; 01 – 10</div>
+<h2 id="platesTitle">Ten views of Urithiru</h2></div>
+<nav class="tabs" id="filters" aria-label="Filter by subject">
+<button class="on" aria-pressed="true" data-category="all">All</button><button aria-pressed="false" data-category="land">Landscape</button><button aria-pressed="false" data-category="stone">Architecture</button><button aria-pressed="false" data-category="sky">Terraces</button>
+</nav></div>
+<span class="visually-hidden" aria-live="polite" id="galleryCount">10 views</span>
+<div class="shots" id="shots"><button class="print" data-key="01_sea" data-index="01" data-story="A break in the clouds reveals dark rock beneath the plaza. Follow the outer rim to find ten Oathgates, each with a small control room at its center." data-dimensions="4096 × 2400" data-lens="36.9" data-title="City Above the Clouds" data-category="land" aria-label="Open City Above the Clouds" aria-haspopup="dialog">
+<figure><span class="photo"><img alt="The northwest face of Urithiru and ten circular Oathgates rising above a cloud bank" src="renders_v19/thumbs/01_sea.jpg" loading="lazy" decoding="async"><span class="expand"><svg aria-hidden="true"><use href="#scale"/></svg></span></span>
+<figcaption><span class="serial">01</span><b>City Above the Clouds</b><small>4096 × 2400</small></figcaption></figure></button>
+<button class="print portrait" data-key="02_haven" data-index="02" data-story="A narrow band of sunlight follows the curve of the glass. The buttress in the foreground reaches across two tiers of terraces." data-dimensions="2560 × 3840" data-lens="25.8" data-title="Among the Peaks" data-category="stone" aria-label="Open Among the Peaks" aria-haspopup="dialog">
+<figure><span class="photo"><img alt="The tower’s curving facade, seen above a domed Oathgate to the southwest" src="renders_v19/thumbs/02_haven.jpg" loading="lazy" decoding="async"><span class="expand"><svg aria-hidden="true"><use href="#scale"/></svg></span></span>
+<figcaption><span class="serial">02</span><b>Among the Peaks</b><small>2560 × 3840</small></figcaption></figure></button>
+<button class="print" data-key="03_terraces" data-index="03" data-story="On the second terrace, crop rows curve around the cisterns. Look for people beside the railings to judge the scale of the domed pavilions." data-dimensions="3840 × 2400" data-lens="32.0" data-title="Terrace Gardens" data-category="sky" aria-label="Open Terrace Gardens" aria-haspopup="dialog">
+<figure><span class="photo"><img alt="Fan-shaped fields and blue domes beneath the arched windows of the third tier" src="renders_v19/thumbs/03_terraces.jpg" loading="lazy" decoding="async"><span class="expand"><svg aria-hidden="true"><use href="#scale"/></svg></span></span>
+<figcaption><span class="serial">03</span><b>Terrace Gardens</b><small>3840 × 2400</small></figcaption></figure></button>
+<button class="print" data-key="04_watch" data-index="04" data-story="Two stone arches frame the entrance beneath a gilded rose window. The sliver of blue through the doorway marks the far end of the Grand Avenue." data-dimensions="3840 × 2400" data-lens="19.2" data-title="The West Gate" data-category="stone" aria-label="Open The West Gate" aria-haspopup="dialog">
+<figure><span class="photo"><img alt="A gilded flower above the stone arch and a glimpse of blue glass beyond the doors" src="renders_v19/thumbs/04_watch.jpg" loading="lazy" decoding="async"><span class="expand"><svg aria-hidden="true"><use href="#scale"/></svg></span></span>
+<figcaption><span class="serial">04</span><b>The West Gate</b><small>3840 × 2400</small></figcaption></figure></button>
+<button class="print" data-key="05_avenue" data-index="05" data-story="Light from the east window falls across the pavement. Look up at the nearest bridge to see the diamond-shaped inlays beneath its deck." data-dimensions="3840 × 2400" data-lens="19.2" data-title="The Grand Avenue" data-category="stone" aria-label="Open The Grand Avenue" aria-haspopup="dialog">
+<figure><span class="photo"><img alt="Amber lanterns, stacked galleries and level bridges leading toward a blue window" src="renders_v19/thumbs/05_avenue.jpg" loading="lazy" decoding="async"><span class="expand"><svg aria-hidden="true"><use href="#scale"/></svg></span></span>
+<figcaption><span class="serial">05</span><b>The Grand Avenue</b><small>3840 × 2400</small></figcaption></figure></button>
+<button class="print portrait" data-key="06_opal" data-index="06" data-story="The two ridges close in toward the valley floor. Where the rock falls away, the rounded wings on either side of the glass rise to the eighth tier." data-dimensions="2560 × 3840" data-lens="36.2" data-title="The East Window" data-category="stone" aria-label="Open The East Window" aria-haspopup="dialog">
+<figure><span class="photo"><img alt="A tall blue window flanked by rounded wings in a narrow gap between two ridges" src="renders_v19/thumbs/06_opal.jpg" loading="lazy" decoding="async"><span class="expand"><svg aria-hidden="true"><use href="#scale"/></svg></span></span>
+<figcaption><span class="serial">06</span><b>The East Window</b><small>2560 × 3840</small></figcaption></figure></button>
+<button class="print" data-key="07_pass" data-index="07" data-story="Seen from the south, the Oathgate plaza projects far beyond the tower. The last light catches the edge of each tier and the cliff beneath the stone paths." data-dimensions="4096 × 2304" data-lens="32.5" data-title="The Southern Pass" data-category="land" aria-label="Open The Southern Pass" aria-haspopup="dialog">
+<figure><span class="photo"><img alt="Sunlight on the ten tiers and the wall of rock below the plaza" src="renders_v19/thumbs/07_pass.jpg" loading="lazy" decoding="async"><span class="expand"><svg aria-hidden="true"><use href="#scale"/></svg></span></span>
+<figcaption><span class="serial">07</span><b>The Southern Pass</b><small>4096 × 2304</small></figcaption></figure></button>
+<button class="print" data-key="08_crown" data-index="08" data-story="Lamps trace the curve of the parapet. The dial at the center of the roof looks out over the western sky." data-dimensions="3840 × 2400" data-lens="30.7" data-title="Above the Crown" data-category="sky" aria-label="Open Above the Crown" aria-haspopup="dialog">
+<figure><span class="photo"><img alt="The rooftop dial, open stairways and parapet lamps on the highest terrace" src="renders_v19/thumbs/08_crown.jpg" loading="lazy" decoding="async"><span class="expand"><svg aria-hidden="true"><use href="#scale"/></svg></span></span>
+<figcaption><span class="serial">08</span><b>Above the Crown</b><small>3840 × 2400</small></figcaption></figure></button>
+<button class="print" data-key="09_overlook" data-index="09" data-story="From high in the southwest, ten paths fan out from a stone rosette. Notice how far to one side the tower sits, up against the mountain." data-dimensions="3840 × 2400" data-lens="33.8" data-title="The Ten Oathgates" data-category="land" aria-label="Open The Ten Oathgates" aria-haspopup="dialog">
+<figure><span class="photo"><img alt="Ten paths radiating from the plaza mosaic toward the circular Oathgates" src="renders_v19/thumbs/09_overlook.jpg" loading="lazy" decoding="async"><span class="expand"><svg aria-hidden="true"><use href="#scale"/></svg></span></span>
+<figcaption><span class="serial">09</span><b>The Ten Oathgates</b><small>3840 × 2400</small></figcaption></figure></button>
+<button class="print" data-key="10_bays" data-index="10" data-story="Warm light shows through the dark glass of the sixth and seventh tiers. Beyond the terrace walls, distant peaks break through the clouds." data-dimensions="3840 × 2400" data-lens="30.0" data-title="Windows at Dusk" data-category="sky" aria-label="Open Windows at Dusk" aria-haspopup="dialog">
+<figure><span class="photo"><img alt="Warm lights in the glass bays above narrow terraces, with clouds beyond the parapet" src="renders_v19/thumbs/10_bays.jpg" loading="lazy" decoding="async"><span class="expand"><svg aria-hidden="true"><use href="#scale"/></svg></span></span>
+<figcaption><span class="serial">10</span><b>Windows at Dusk</b><small>3840 × 2400</small></figcaption></figure></button></div>
+<div class="galleryActions"><p>Open a view and select <strong>Markers</strong> to measure height from the plaza and distance from the camera.</p>
+<a class="forward" href="https://github.com/tsubasawolfy/urithiru-at-dusk/releases/download/v19.0/Urithiru_V19_10_Renders.zip" download><svg aria-hidden="true"><use href="#save"/></svg>All ten original PNGs · ZIP</a></div>
+</section>
+<div class="divider" aria-hidden="true"><svg aria-hidden="true"><use href="#rose"/></svg></div>
+<section id="compare" aria-labelledby="comparisonTitle">
+<div class="heading"><div><div class="eyebrow">Same camera &nbsp; / &nbsp; V14 &amp; V19</div><h2 id="comparisonTitle">Two versions at dusk</h2></div><p>Drag the divider across any frame to compare the light and landscape.</p></div>
+<div class="splits">
+<div class="stage" id="stage"><div class="comparison" id="comparison">
+<img id="before" src="renders_v19/compare/0001_v14.jpg" alt="V14 from the northwest" loading="lazy">
+<img id="after" src="renders_v19/compare/0001_v19.jpg" alt="V19 from the northwest" loading="lazy">
+<video id="tandem" hidden playsinline muted preload="none" src="renders_v19/compare/paired_frames.mp4" aria-hidden="true"></video>
+<canvas id="wipe" aria-hidden="true" width="1280" height="720"></canvas>
+<span class="flag old">V14</span><span class="flag new">V19</span>
+<div aria-hidden="true" class="line"><span><svg aria-hidden="true"><use href="#divide"/></svg></span></div>
+<input id="slider" min="0" max="100" value="50" type="range" aria-label="Percentage of V14 visible on the left">
+</div>
+<div id="transport" class="transport" hidden>
+<button id="run" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="triangle" d="M2 1 15 8 2 15Z"/><path class="pauseSymbol" d="M2 1H6V15H2ZM10 1H14V15H10Z"/></svg><span id="actionWord">Play comparison</span></button>
+<input id="seek" type="range" min="1" max="480" step="1" value="1" aria-label="Comparison frame" aria-valuetext="Frame 1 of 480, 0.00 seconds">
+<span id="duration">20 s</span></div>
+<p id="compareError" role="status" hidden>Video comparison is unavailable. Choose one of the six still frames to use the divider.</p>
+<div class="notation"><div id="cut">Frame 001 · 0.00 s</div><button id="enlarge" class="full"><svg aria-hidden="true"><use href="#scale"/></svg><span id="screenText">Fullscreen</span></button></div></div>
+<div><nav id="samples" aria-label="Choose a still frame"><button class="on" aria-pressed="true" data-frame="1" data-title="Cloud sea" data-note="The tower and the two ridges share an outline. In V19, cliffs drop into the clouds beneath the plaza, with four lines of peaks beyond."><i>001</i>Cloud sea</button>
+<button class="" aria-pressed="false" data-frame="96" data-title="Tower face" data-note="Follow the curve of the upper windows. Light from the southwest leaves a bright band across the glass, well above the new horizon."><i>096</i>Tower face</button>
+<button class="" aria-pressed="false" data-frame="145" data-title="Terrace gardens" data-note="Compare the highlights on the pavilion roofs and the stone paths between the fields. Warm reflections reach the edge of the terrace."><i>145</i>Terrace gardens</button>
+<button class="" aria-pressed="false" data-frame="239" data-title="West gate" data-note="Bands of color run through the stone columns. Draw the divider across the windows on the right to see the low sun catch the frames."><i>239</i>West gate</button>
+<button class="" aria-pressed="false" data-frame="357" data-title="Level bridges" data-note="Look beneath the bridges for colored panels, then follow the lanterns along the galleries. Amber and blue reflections meet on the floor."><i>357</i>Level bridges</button>
+<button class="" aria-pressed="false" data-frame="478" data-title="East window" data-note="The blue window keeps its proportions. Scattered lights now pick out the wings, and pale points of light climb the stone on either side of the glass."><i>478</i>East window</button></nav>
+<p class="compare-info" id="why">The tower and the two ridges share an outline. In V19, cliffs drop into the clouds beneath the plaza, with four lines of peaks beyond.</p></div>
+</div></section>
+<div class="divider" aria-hidden="true"><svg aria-hidden="true"><use href="#rose"/></svg></div>
+<section id="notes" aria-labelledby="notesTitle">
+<div class="heading"><div><div class="eyebrow">Studio notes &nbsp; / &nbsp; V19</div><h2 id="notesTitle">From the cliffs to the crown</h2></div>
+<a href="https://github.com/tsubasawolfy/urithiru-at-dusk/releases/download/v19.0/Urithiru_V19.blend" class="forward" download><svg aria-hidden="true"><use href="#save"/></svg>Download the Blender model</a></div>
+<div class="fields">
+<article><h3>Ten tiers, 180 floors</h3><p>Each tier has its own center, giving the crown a nearly circular outline. Two rounded wings flank the eastern glass up to the eighth tier. Inside, 24 level bridges span the Grand Avenue. The figures on the paving give a sense of their height.</p></article>
+<article><h3>A city above the weather</h3><p>Four lines of peaks stretch about 27 km into the distance. The cloud bank rises to within 35 m of the plaza, and the mist reaches 23 m below it. The clouds are static meshes. Their depth becomes visible as the camera moves.</p></article>
+<article><h3>Twenty seconds of dusk</h3><p>Blender Cycles rendered all 480 frames. A low sun in the southwest lights the stone, and the eastern glass casts a blue reflection on the floor. The four shots follow the original score, <em>Light in the Pass</em>, from the opening horn to the final chimes.</p></article>
+</div>
+<div class="colophon"><div><p>An unofficial, noncommercial fan study of Brandon Sanderson’s <em>The Stormlight Archive</em>. Ben McSweeney’s illustrations informed the model. Its dimensions are estimates. The gallery depicts locations through <em>Rhythm of War</em>.</p>
+<p>The creator directed the design and reviewed the geometry. OpenAI tools assisted with concept development, Blender scripting, lighting, camera work, music and presentation. The sky uses Greg Zaal and Jarod Guest’s <a href="https://polyhaven.com/a/qwantani_dusk_2_puresky">Qwantani Dusk 2 (Pure Sky)</a> from Poly Haven. The score uses <a href="https://github.com/sgossner/VSCO-2-CE">VSCO 2 Community Edition</a> samples. Both the sky and the samples are CC0.</p></div>
+<nav aria-label="Project resources"><a href="https://github.com/tsubasawolfy/urithiru-at-dusk/blob/main/RESEARCH.md">Research notes</a><a href="https://github.com/tsubasawolfy/urithiru-at-dusk/releases/download/v19.0/Urithiru_V19_10_Renders.zip" download>Original PNGs</a><a href="https://github.com/tsubasawolfy/urithiru-at-dusk/releases/tag/v19.0">V19 release</a><a href="https://github.com/tsubasawolfy/urithiru-at-dusk/releases/tag/v14.0">V14 archive</a></nav></div>
+</section>
+</main>
+<footer class="wrap foot"><div><b>URITHIRU</b><small>Above the Clouds · V19</small></div>
+<nav aria-label="Footer"><a href="https://github.com/tsubasawolfy/urithiru-at-dusk">GitHub</a><a href="renders_v19/01_sea.jpg" target="_blank" rel="noopener">Open panorama</a><a href="#top">Back to top ↑</a></nav></footer>
+<dialog id="lightbox" aria-labelledby="caption" aria-describedby="controlsHelp">
+<p hidden id="controlsHelp">Use left and right arrows to change views, plus and minus to zoom, and zero to reset. Press M to toggle markers and 1 through 4 to select one. Press Escape to close.</p>
+<div class="bar"><div class="id"><span id="number"></span><b id="caption" aria-live="polite"></b></div>
+<div class="tools">
+<button id="locator" aria-controls="clickmap" aria-pressed="false" aria-keyshortcuts="M" title="Toggle markers (M)"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 1V7M12 17V23M1 12H7M17 12H23"/></svg>Markers</button>
+<button id="minus" aria-label="Zoom out" title="Zoom out (−)"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<button id="zoom" aria-label="Reset zoom" title="Reset zoom (0)">100%</button>
+<button id="plus" aria-label="Zoom in" title="Zoom in (+)"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<a id="download" href="https://github.com/tsubasawolfy/urithiru-at-dusk/releases/download/v19.0/Urithiru_V19_10_Renders.zip" download aria-label="Download all ten original PNGs as a ZIP" title="All ten original PNGs (ZIP)"><svg aria-hidden="true"><use href="#save"/></svg></a>
+<a id="original" target="_blank" rel="noopener" aria-label="View full-size JPEG in a new tab" title="Open full-size JPEG"><svg aria-hidden="true"><use href="#out"/></svg></a>
+<button id="close" autofocus aria-label="Close" title="Close (Esc)"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+</div></div>
+<div id="viewer"><img id="large" alt="" draggable="false"><div id="clickmap" hidden></div><p id="photoError" hidden role="status">The image could not load. Try the full-size link above.</p><button class="step" id="prev" aria-label="Previous view"><svg aria-hidden="true"><use href="#back"/></svg></button>
+<button class="step" id="next" aria-label="Next view"><svg aria-hidden="true"><use href="#forward"/></svg></button></div>
+<div class="bar"><p id="story"></p><div id="reading" hidden aria-live="polite"><b></b><span class="elevation"></span><span class="distance"></span></div><span id="dims"></span></div>
+</dialog>
+<script>
+const $=id=>document.getElementById(id),$$=s=>Array.from(document.querySelectorAll(s))
+const movie=$('movie'),start=$('start'),chapters=$$('.chapter')
+movie.addEventListener('error',()=>{$('cinemaError').hidden=false;start.hidden=true})
+movie.addEventListener('canplay',()=>{$('cinemaError').hidden=true})
+movie.controls=false
+start.hidden=false
+function play(from){
+ if(Number.isFinite(from))movie.currentTime=from
+ movie.controls=true
+ start.hidden=true
+ movie.play().catch(()=>{start.hidden=!!movie.error;movie.controls=true})
+}
+start.addEventListener('click',()=>play(movie.ended?0:undefined))
+chapters.forEach(btn=>btn.onclick=()=>play(Number(btn.dataset.start)))
+movie.addEventListener('timeupdate',()=>{
+ const active=chapters.filter(el=>movie.currentTime+.0001>=Number(el.dataset.start)).at(-1)
+ chapters.forEach(b=>b.setAttribute('aria-current',String(b===active)))
+})
+movie.addEventListener('ended',()=>{movie.controls=false;start.hidden=false})
+movie.addEventListener('play',()=>{movie.controls=true;start.hidden=true})
+const cmp=$('comparison'),slider=$('slider'),pairButtons=$$('#samples button'),stage=$('stage')
+const tandem=$('tandem'),seek=$('seek'),run=$('run')
+const wipe=$('wipe'),layer=wipe.getContext('2d',{alpha:false})
+let dynamic=false,chosen=pairButtons[0],clock=1,tick=0
+function displayTime(n){
+ clock=Math.min(480,Math.max(1,n))
+ const s=((clock-1)/24).toFixed(2)
+ seek.value=clock
+ seek.setAttribute('aria-valuetext','Frame '+clock+' of 480, '+s+' seconds')
+ seek.style.setProperty('--at',(100*(clock-1)/479)+'%')
+ $('cut').textContent='Frame '+String(clock).padStart(3,'0')+' · '+s+' s'
+}
+function paint(){
+ if(!dynamic||tandem.readyState<2||tandem.seeking)return false
+ const w=tandem.videoWidth/2,h=tandem.videoHeight
+ if(!w||!h)return false
+ if(wipe.width!==w||wipe.height!==h){wipe.width=w;wipe.height=h}
+ const split=Math.round(Number(slider.value)*w/100)
+ if(split>0)layer.drawImage(tandem,0,0,split,h,0,0,split,h)
+ if(split<w)layer.drawImage(tandem,w+split,0,w-split,h,split,0,w-split,h)
+ return true
+}
+function draw(at){
+ if(!paint())return
+ cmp.classList.add('moving')
+ displayTime(Math.floor(at*24+.00001)+1)
+ const idx=clock<109?0:clock<199?1:clock<379?2:3
+ const line='Shot '+(idx+1)+' · '+chapters[idx].querySelector('b').textContent+'. Drag the divider as the camera moves, or select a frame to study a still.'
+ if($('why').textContent!==line)$('why').textContent=line
+}
+function playing(flag){
+ run.setAttribute('aria-pressed',String(flag))
+ $('actionWord').textContent=flag?'Pause':dynamic&&clock===480?'Replay':'Play comparison'
+}
+function halt(){
+ if(tick){
+  if(tandem.cancelVideoFrameCallback)tandem.cancelVideoFrameCallback(tick)
+  else cancelAnimationFrame(tick)
+  tick=0
+ }
+ playing(false)
+}
+function pulse(){
+ if(tick||!dynamic||tandem.paused||tandem.ended)return
+ const next=(t,info)=>{tick=0;draw(info?info.mediaTime:tandem.currentTime);pulse()}
+ tick=tandem.requestVideoFrameCallback?tandem.requestVideoFrameCallback(next):requestAnimationFrame(next)
+}
+function moveTo(n){
+ movie.pause()
+ dynamic=true
+ pairButtons.forEach(btn=>{btn.classList.remove('on');btn.setAttribute('aria-pressed','false')})
+ displayTime(n)
+ if(tandem.networkState===0||tandem.preload==='none'){tandem.preload='auto';tandem.load()}
+ if(tandem.readyState>0)tandem.currentTime=(clock-.75)/24
+}
+function stopMoving(){tandem.pause();halt()}
+tandem.onloadedmetadata=()=>{if(dynamic)tandem.currentTime=(clock-.75)/24}
+tandem.onseeked=()=>{draw(tandem.currentTime);if(tandem.paused)playing(false)}
+tandem.onplay=()=>{playing(true);pulse()}
+tandem.onplaying=pulse
+tandem.onpause=halt
+tandem.onended=()=>{draw(20);halt()}
+tandem.onerror=()=>{
+ if(dynamic)pair(chosen)
+ $('transport').hidden=true
+ $('compareError').hidden=false
+}
+movie.addEventListener('play',stopMoving)
+run.onclick=()=>{
+ if(!tandem.paused){stopMoving();return}
+ moveTo(clock===480?1:clock)
+ tandem.play().catch(e=>{if(e.name!=='AbortError')tandem.onerror()})
+}
+seek.oninput=()=>{const n=Number(seek.value);stopMoving();moveTo(n)}
+if(layer&&tandem.canPlayType('video/mp4'))$('transport').hidden=false
+slider.oninput=()=>{
+ cmp.style.setProperty('--mark',slider.value+'%')
+ cmp.querySelector('.old').hidden=slider.value<9
+ cmp.querySelector('.new').hidden=slider.value>91
+ paint()
+}
+cmp.ondblclick=()=>{slider.value=50;slider.oninput()}
+function pair(btn){
+ dynamic=false;chosen=btn;stopMoving()
+ cmp.classList.remove('moving')
+ const f=btn.dataset.frame, key=f.padStart(4,'0')
+ for(const [id,v] of [['before',14],['after',19]]){
+  const img=$(id)
+  img.src='renders_v19/compare/'+key+'_v'+v+'.jpg'
+  img.alt='V'+v+' '+btn.dataset.title
+ }
+ displayTime(Number(f))
+ $('why').textContent=btn.dataset.note
+ pairButtons.forEach(b=>{b.classList.toggle('on',b===btn);b.setAttribute('aria-pressed',String(b===btn))})
+}
+pairButtons.forEach(btn=>btn.onclick=()=>pair(btn))
+if(!stage.requestFullscreen||!document.fullscreenEnabled)$('enlarge').hidden=true
+document.addEventListener('fullscreenchange',()=>{
+ $('enlarge').setAttribute('aria-label',document.fullscreenElement?'Exit fullscreen':'Fullscreen')
+})
+$('enlarge').onclick=async()=>{
+ try{
+  if(!document.fullscreenElement){await stage.requestFullscreen();slider.focus()}
+  else await document.exitFullscreen()
+ }catch{$('enlarge').hidden=true}
+}
+stage.onkeydown=e=>{
+ if(e.key==='Escape'&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})
+ if(e.code==='Space'&&e.target.tagName==='INPUT'&&!$('transport').hidden){e.preventDefault();if(!e.repeat)run.click()}
+ if(e.key==='PageDown'||e.key==='PageUp'){
+  e.preventDefault()
+  const prev=e.key==='PageUp',order=prev?pairButtons.slice().reverse():pairButtons
+  pair(order.find(b=>prev?Number(b.dataset.frame)<clock:Number(b.dataset.frame)>clock)||order[0])
+ }
+}
+const box=$('lightbox'),view=$('viewer'),full=$('large'),prints=$$('.print'),filters=$$('#filters button')
+let set=prints.slice(),pos=0,k=1,x=0,y=0,pan=null,touch=null
+const coordinates={"01_sea":[[0.4381188,0.168776,"Tenth tier",810.2,2904.6],[0.3490098,0.3206747,"North ridge",555.4,3031.2],[0.7314357,0.7658224,"Oathgate path",0.0,2515.6],[0.5495049,0.8945144,"Rock face",-107.7,2323.3]],"02_haven":[[0.3186274,0.9640524,"Domed control room",11.1,346.8],[0.5735294,0.6492375,"South buttress",138.0,390.1],[0.5245098,0.4172113,"Fifth tier",372.5,637.6],[0.759804,0.4172114,"South ridge",410.0,866.2]],"03_terraces":[[0.496287,0.5454545,"Lookout pavilion",172.1,254.0],[0.9047029,0.4802372,"Crop rows",165.7,435.2],[0.3564355,0.2905139,"Third-tier window",217.2,263.6],[0.5346533,0.7509882,"Pier capital",160.9,176.8]],"04_watch":[[0.4863862,0.3359682,"Gilded tracery",52.6,92.5],[0.4455445,0.5592886,"Stone arch",28.1,83.5],[0.5408416,0.6205533,"Distant bridge",40.7,217.4],[0.3688118,0.8675891,"Paving stones",0.3,84.2]],"05_avenue":[[0.4752475,0.2430838,"Bridge underside",26.9,36.3],[0.4950495,0.5138341,"East window",148.3,475.8],[0.2202977,0.5711467,"Third-floor gallery",11.7,27.3],[0.7896035,0.628459,"Gallery cornice",9.3,21.9]],"06_opal":[[0.3888889,0.2570806,"South wing",646.1,677.5],[0.5980392,0.251634,"North wing",651.5,679.0],[0.4836601,0.5043573,"East window",414.4,681.0],[0.5016339,0.124183,"Crown diamond",811.4,801.9]],"07_pass":[[0.2388614,0.7841413,"Oathgate plaza",0.0,2059.8],[0.6472772,0.3325992,"South wing",531.0,2336.8],[0.4764851,0.8568284,"Rock face",-60.0,1920.6],[0.6002475,0.1343612,"Tenth tier",807.8,2320.6]],"08_crown":[[0.3972773,0.3181816,"Rooftop dial",823.3,226.2],[0.194307,0.3478258,"Parapet",823.3,225.6],[0.5829208,0.3399207,"South stairs",823.3,216.6],[0.1943069,0.7588931,"Ninth-tier crops",740.9,272.4]],"09_overlook":[[0.3415842,0.6679843,"Stone rosette",0.0,2553.2],[0.5049505,0.6956522,"Oathgate inlay",3.1,2469.1],[0.5940593,0.1205536,"Tenth tier",794.4,2397.0],[0.7128713,0.8043479,"Mist",-211.0,2660.1]],"10_bays":[[0.3725248,0.1501977,"Seventh-tier window",559.0,272.6],[0.4913367,0.3794466,"Sixth-tier pavilion",504.6,300.9],[0.2165842,0.8774702,"Fifth-tier crops",411.8,316.8],[0.769802,0.6363635,"Mist",-173.2,1533.0]]},mapLayer=$('clickmap'),details=$('reading'),markerBtn=$('locator')
+let points=[],focusIndex=0
+function number(m){return Math.abs(m).toLocaleString('en-US',{maximumFractionDigits:1})+' m'}
+function highlight(i){
+ focusIndex=i
+ const pt=points[i]
+ if(!pt)return
+ const [u,v,label,z,dist]=pt
+ details.querySelector('b').textContent=String(i+1).padStart(2,'0')+' · '+label
+ details.querySelector('.elevation').textContent='From plaza level '+(z<0?'−':z===0?'':'+')+number(z)
+ details.querySelector('.distance').textContent='Camera distance '+number(dist)
+ Array.from(mapLayer.children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+}
+function place(width,height,a,b){
+ if(mapLayer.hidden)return
+ const rectangles=[]
+ let compact=a<740||width<430
+ Array.from(mapLayer.children).forEach((button,i)=>{
+  const [u,v,label]=points[i],cx=a/2+x+(u-.5)*width,cy=b/2+y+(v-.5)*height
+  const west=width<a*.62?cx<a*.5:cx>a*.5
+  const span=46+label.length*8
+  const rect=[cx-(west?span:16),cx+(west?16:span),cy-15,cy+15]
+  if(rect[0]<6||rect[1]>a-6||rectangles.some(r=>r[1]>=rect[0]&&r[0]<=rect[1]&&r[3]>=rect[2]&&r[2]<=rect[3]))compact=true
+  rectangles.push(rect)
+  button.hidden=cx<5||cy<5||cx>a-5||cy>b-5
+  button.classList.toggle('west',west)
+  button.style.left=cx+'px';button.style.top=cy+'px'
+ })
+ mapLayer.classList.toggle('compact',compact)
+}
+function selectImage(d){
+ points=coordinates[d.key]
+ mapLayer.replaceChildren(...points.map((p,i)=>{
+  const button=document.createElement('button'),n=document.createElement('b'),label=document.createElement('i')
+  button.className='pin';button.setAttribute('aria-label',(i+1)+' '+p[2]);button.title=p[2]
+  n.textContent=i+1;label.textContent=p[2]
+  button.append(n,label);button.onclick=()=>highlight(i)
+  return button
+ }))
+ highlight(0)
+}
+markerBtn.onclick=()=>{
+ const active=mapLayer.hidden
+ mapLayer.hidden=details.hidden=!active
+ $('story').hidden=active
+ markerBtn.setAttribute('aria-pressed',String(active))
+ redraw()
+}
+filters.forEach(f=>f.onclick=()=>{
+ const all=f.dataset.category==='all'
+ filters.forEach(b=>{b.classList.toggle('on',f===b);b.setAttribute('aria-pressed',String(b===f))})
+ prints.forEach(p=>p.hidden=!all&&p.dataset.category!==f.dataset.category)
+ set=prints.filter(b=>!b.hidden)
+ $('shots').classList.toggle('filtered',!all)
+ $('galleryCount').textContent=set.length+' views'
+})
+function redraw(){
+ let a=view.clientWidth,b=view.clientHeight,w=full.naturalWidth||a,h=full.naturalHeight||b
+ const scale=Math.min(a/w,b/h)
+ const dx=Math.max(0,(scale*w*k-a)*.5),dy=Math.max(0,(scale*h*k-b)*.5)
+ x=Math.min(dx,Math.max(-dx,x));y=Math.min(dy,Math.max(-dy,y))
+ full.style.transform='translate('+x+'px,'+y+'px) scale('+k+')'
+ place(w*scale*k,h*scale*k,a,b)
+ view.classList.toggle('zoom',k>1)
+ $('zoom').textContent=Math.round(k*100)+'%'
+}
+function zoom(v,px=0,py=0){
+ const nk=Math.max(1,Math.min(6,v))
+ x=px-(px-x)*nk/k;y=py-(py-y)*nk/k;k=nk
+ redraw()
+}
+function reset(){k=1;x=y=0;pan=null;redraw()}
+function use(i){
+ pos=(i+set.length)%set.length
+ const d=set[pos].dataset
+ if(view.contains(document.activeElement)&&document.activeElement.classList.contains('pin'))markerBtn.focus()
+ selectImage(d)
+ $('caption').textContent=d.title
+ $('story').textContent=d.story
+ $('number').textContent=d.index+' / 10'
+ $('dims').textContent=d.dimensions+' · '+d.lens+' mm'
+ $('photoError').hidden=true
+ view.setAttribute('aria-busy','true')
+ full.alt=set[pos].querySelector('img').alt
+ full.src=$('original').href='renders_v19/'+d.key+'.jpg'
+ if(full.complete&&full.naturalWidth)view.removeAttribute('aria-busy')
+ reset()
+}
+full.onload=()=>{view.removeAttribute('aria-busy');$('photoError').hidden=true;redraw()}
+full.onerror=()=>{view.removeAttribute('aria-busy');$('photoError').hidden=false}
+prints.forEach(b=>b.onclick=()=>{
+ movie.pause()
+ stopMoving()
+ box.showModal()
+ use(set.indexOf(b))
+})
+$('close').onclick=()=>box.close()
+$('next').onclick=()=>use(pos+1)
+$('prev').onclick=()=>use(pos-1)
+$('plus').onclick=()=>zoom(k*1.5)
+$('minus').onclick=()=>zoom(k/1.5)
+$('zoom').onclick=reset
+view.addEventListener('wheel',e=>{
+ e.preventDefault()
+ const b=view.getBoundingClientRect()
+ zoom(k*Math.exp(-e.deltaY*.00145),e.clientX-b.left-b.width/2,e.clientY-b.top-b.height/2)
+},{passive:false})
+view.addEventListener('dblclick',e=>{if(e.target.closest('button'))return;const b=view.getBoundingClientRect();zoom(k===1?2.5:1,e.clientX-b.left-b.width/2,e.clientY-b.top-b.height/2)})
+view.onpointerdown=e=>{
+ if(e.target.closest('button'))return
+ if(k===1){touch=e.pointerType==='touch'?[e.clientX,e.clientY]:null;return}
+ view.setPointerCapture(e.pointerId)
+ pan=[e.clientX-x,e.clientY-y]
+ view.classList.add('panning')
+}
+view.onpointermove=e=>{if(pan){x=e.clientX-pan[0];y=e.clientY-pan[1];redraw()}}
+view.onpointerup=e=>{
+ if(touch&&Math.abs(e.clientX-touch[0])>63&&Math.abs(e.clientY-touch[1])<60)use(pos+(e.clientX<touch[0]?1:-1))
+ touch=null;pan=null;view.classList.remove('panning')
+}
+view.onpointercancel=()=>{touch=pan=null;view.classList.remove('panning')}
+window.addEventListener('resize',()=>{if(box.open)redraw()})
+new ResizeObserver(()=>{if(box.open)redraw()}).observe(view)
+document.addEventListener('keydown',e=>{
+ if(!box.open||e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.key.toLowerCase()==='m'){if(!e.repeat)markerBtn.click();return}
+ if(!mapLayer.hidden&&/^[1-4]$/.test(e.key)){highlight(Number(e.key)-1);return}
+ let a={'ArrowRight':()=>use(pos+1),'ArrowLeft':()=>use(pos-1),'=':()=>zoom(k*1.5),'+':()=>zoom(k*1.5),'-':()=>zoom(k/1.5),'0':reset}[e.key]
+ if(a){e.preventDefault();a()}
+})
+</script>
+</body>
+</html>
