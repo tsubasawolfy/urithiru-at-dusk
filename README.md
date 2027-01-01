@@ -1,43 +1,62 @@
 # Urithiru at dusk
 
-An unofficial architectural study of the tower city in Brandon Sanderson’s *The Stormlight Archive*. This fan project depicts locations through *Rhythm of War*. The reference links may contain further spoilers.
+**[Explore the interactive gallery](https://tsubasawolfy.github.io/urithiru-at-dusk/) · [Download V19](https://github.com/tsubasawolfy/urithiru-at-dusk/releases/tag/v19.0) · [Read the architectural study](RESEARCH.md)**
 
-![The tower above the Oathgate plaza, with light catching the western terraces](previews/06_lastlight.jpg)
+[![Urithiru from the northwest, rising above a sea of clouds with ten Oathgates on the western plateau](previews/v19/01_sea.jpg)](https://tsubasawolfy.github.io/urithiru-at-dusk/#film)
 
-Why does Urithiru look almost round from above, yet so narrow when seen between the mountains? This Blender model gives the ten tiers different centres. Follow the western terraces around the tower and the curve gives way to two rounded wings framing a blue window.
+An unofficial Blender study of the tower city in Brandon Sanderson’s *The Stormlight Archive*. The views show locations through *Rhythm of War*. The linked research may contain further spoilers.
 
-## Explore the city
+## Above the clouds · V19
 
-[Explore the tower in 3D on Sketchfab](https://sketchfab.com/3d-models/urithiru-at-dusk-the-stormlight-archive-f0d0ed201bf84d68aabf66c43edf72c3). Start above the ten Oathgates, then turn the model around to see the blue window between the ridges. This lightweight version shows the exterior.
+Why does Urithiru look almost round from above, yet so narrow from the east? In this reconstruction, each of the ten tiers has a different center. The uppermost wall follows four fifths of a circle. On the far side, two rounded wings rise to the eighth tier, with a blue window between them.
 
-[Download the full scene or the renders from the V14 release](https://github.com/tsubasawolfy/urithiru-at-dusk/releases/tag/v14.0). The **Source code** archives contain the documentation, small previews and scripts.
-
-| Download | Inside |
+| From the southwest | From the eastern pass |
 | --- | --- |
-| `Urithiru_V14.blend` | The full editable Blender scene with materials, two ridges, ten Oathgates, terrace gardens, the Grand Avenue and a 20-second camera flight |
-| `Urithiru_V14_14_Renders.zip` | Fourteen full-resolution Cycles renders. Each PNG has a long edge of 3,840 or 4,032 pixels. |
+| [![Sunlight on the curved terraces and projecting stone supports](previews/v19/02_haven.jpg)](https://tsubasawolfy.github.io/urithiru-at-dusk/#plates) | [![The two rounded wings and tall blue window between the ridges](previews/v19/06_opal.jpg)](https://tsubasawolfy.github.io/urithiru-at-dusk/#plates) |
 
-Open the model in **Blender 5.2.1 LTS**. The file contains all its scene assets. Leave automatic script execution off. Use **Numpad 0** for the active camera and **Space** for playback. In a heavy scene, use Solid shading to follow the path, then switch to Rendered for the light and materials.
+[Watch the 20-second flight](https://tsubasawolfy.github.io/urithiru-at-dusk/#film) from the Oathgates to the gardens, through the west gate and out to the eastern glass. The camera follows the same path as V14. [Play both versions together](https://tsubasawolfy.github.io/urithiru-at-dusk/#compare) and drag the divider to see how the new stonework, mountains and light change the view.
 
-| From the plaza | Inside the tower |
+### Around the second tier
+
+[![Curved beds of crops, water channels and turquoise domes on the second terrace](previews/v19/03_terraces.jpg)](https://tsubasawolfy.github.io/urithiru-at-dusk/#plates)
+
+The fields follow the curve of the tower. Look for the people beside the pavilions. The scene places 1,880 residents across the city to give a sense of scale.
+
+### Inside the Grand Avenue
+
+[![A flat bridge with blue and gold panels above the galleries of the Grand Avenue](previews/v19/05_avenue.jpg)](https://tsubasawolfy.github.io/urithiru-at-dusk/#plates)
+
+Twenty-four level bridges cross the avenue. In the [gallery](https://tsubasawolfy.github.io/urithiru-at-dusk/#plates), open **05** and press **M**. Select the bridge underside, then the blue glass. One point is 36 m from the camera and the other is almost 476 m away. All 40 markers use measurements from the model.
+
+### The Oathgate plaza
+
+[![Ten paths radiate from a stone rosette towards circular Oathgates above the clouds](previews/v19/09_overlook.jpg)](https://tsubasawolfy.github.io/urithiru-at-dusk/#plates)
+
+Each of the ten platforms has a small domed control building at its center. The city rises about 823 m above the plaza. The new rock shelf drops into low clouds, with four ranges of mountains beyond. The wider landscape and the height of the clouds are artistic choices.
+
+## Download the scene and artwork
+
+| [V19 release](https://github.com/tsubasawolfy/urithiru-at-dusk/releases/tag/v19.0) | Contents |
 | --- | --- |
-| ![Oathgates and ten tiers from the northwest](previews/04_northwest.jpg) | ![The west gate and the approach to the avenue](previews/08_portal.jpg) |
-| **04 · Northwest.** Ten circular platforms give a sense of the tower’s footprint. | **08 · West gate.** Look for the figures beneath the arch. |
-| ![Farm plots and pavilions](previews/07_gardens.jpg) | ![Straight bridges crossing the Grand Avenue](previews/09_bridges.jpg) |
-| **07 · Gardens.** The paths follow the curve of the terraces. | **09 · Grand Avenue.** Flat bridges cross the daylight from the skylights. |
+| [Editable Blender scene](https://github.com/tsubasawolfy/urithiru-at-dusk/releases/download/v19.0/Urithiru_V19.blend) | Full city, mountains, cloud layers, packed sky, ten new still cameras and a 480-frame camera flight |
+| [Ten full-resolution PNGs](https://github.com/tsubasawolfy/urithiru-at-dusk/releases/download/v19.0/Urithiru_V19_10_Renders.zip) | Cycles renders, 3,840 or 4,096 pixels on the long edge |
+| [Film with music](https://github.com/tsubasawolfy/urithiru-at-dusk/releases/download/v19.0/Urithiru_V19_Scored.mp4) · [Silent film](https://github.com/tsubasawolfy/urithiru-at-dusk/releases/download/v19.0/Urithiru_V19.mp4) | 1920 × 1080, 24 fps, 20 seconds. The score is *Light in the Pass*, written for the original flight. |
 
-The flight begins above the plaza, skims the gardens, passes under the west gate and finally rises along the eastern glass. Select the camera `V14 | Flight` to return to it. The scene contains keyframes for the camera only. No film or soundtrack is bundled.
+Open the `.blend` in **Blender 5.2.1 LTS**. Leave automatic script execution off. Start in Solid mode, use **Numpad 0** for camera view and **Space** to follow the flight. Only the camera moves. The clouds are meshes with baked shading, so their silhouettes shift with the viewing angle.
 
-## From page to model
+For the stills, select a camera in `V19 | Photography · Dusk` and press **Ctrl + Numpad 0**. Its `resolution` property gives the intended dimensions. The flight camera retains the name `V14 | Flight`. To see just the city and its two adjoining ridges, hide `V19 | Ur Mountains and the cloud sea` in both the viewport and the render.
 
-[Read the illustrated research notes](RESEARCH.md) for the reasoning behind the offset tiers, tower height, eastern wings, stone colours and bridges. The notes separate published descriptions from choices made for this model.
+## Research and earlier work
 
-[Render a still or a sequence](scripts/README.md) with the Blender Python tools. They use the release scene for the architecture. To inspect the basic dimensions without Blender, run `python scripts/tower_study.py` in the repository root.
-
-[Build the interactive exterior](scripts/README.md#build-the-lightweight-exterior) as a standalone GLB for a browser or a 3D viewer. The smaller mesh keeps the two ridges, the window and the Oathgate platforms. Use the full .blend to explore the rooms or follow the camera indoors.
+- [Illustrated research notes](RESEARCH.md) explain the plan, cross section, eastern wings and stone colors. This V14 study covers the architecture and adjoining ridges. V19 adds the surrounding landscape.
+- [V14 release](https://github.com/tsubasawolfy/urithiru-at-dusk/releases/tag/v14.0) includes the original editable scene and fourteen renders. [View the V14 project page](https://github.com/tsubasawolfy/urithiru-at-dusk/tree/v14.0).
+- [Explore the V14 exterior on Sketchfab](https://sketchfab.com/3d-models/urithiru-at-dusk-the-stormlight-archive-f0d0ed201bf84d68aabf66c43edf72c3) or [build the lightweight GLB](scripts/README.md#build-the-lightweight-exterior).
+- The [Python rendering tools](scripts/README.md) target the **V14** release scene. Run `python scripts/tower_study.py` to regenerate the dimensioned plan without Blender. GitHub’s source archives contain the repository files. The model and full-resolution artwork are separate release downloads.
 
 ## Credits and scope
 
-The world and setting belong to Brandon Sanderson and their respective rights holders. Ben McSweeney’s architectural illustrations informed the spatial reading. The project creator interpreted the views, directed the design and reviewed the geometry. OpenAI tools assisted with concept exploration, Blender Python modelling, lighting, camera work and documentation. The images here are renders of the 3D scene.
+Brandon Sanderson created the setting. Ben McSweeney’s architectural illustrations informed the reconstruction. The project creator interpreted the views, directed the design and reviewed the model. OpenAI tools assisted with concept exploration, Blender Python modeling, lighting, camera work, music, the gallery and documentation. All city images and film frames were rendered in Blender.
 
-This is a non-commercial fan interpretation with no official affiliation or endorsement. The published illustrations and book scans are excluded. The project grants no commercial rights to the underlying works. See [Dragonsteel’s fan art policy](https://www.brandonsanderson.com/pages/fan-art-policy).
+The sky uses [Qwantani Dusk 2 (Pure Sky)](https://polyhaven.com/a/qwantani_dusk_2_puresky) by Greg Zaal and Jarod Guest, courtesy of Poly Haven (CC0). The score uses samples from [Versilian Studios Chamber Orchestra 2, Community Edition](https://github.com/sgossner/VSCO-2-CE) (CC0).
+
+This independent, non-commercial fan project has no official affiliation or endorsement. The setting belongs to its respective rights holders. Book scans and published illustrations are excluded. No commercial rights to the underlying works are granted. See [Dragonsteel’s fan art policy](https://www.brandonsanderson.com/pages/fan-art-policy).
